@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: monoclave
+    runtime: image
+    image:
+      url: registry.gitlab.com/YOUR_GITLAB_USERNAME/YOUR_REPO/monoclave:latest
+      creds:
+        fromRegistryCreds:
+          name: gitlab-registry   # matches the credential name you set in Render
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+    disk:
+      name: app-data
+      mountPath: /app/data
+      sizeGB: 1

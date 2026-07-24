@@ -1,0 +1,25 @@
+services:
+  monoclave:
+    build: ./MonoClave
+    env_file:
+      - .env
+    environment:
+      - DOTNET_WATCH_SUPPRESS_BROWSER_REFRESH=1
+      - ASPNETCORE_ENVIRONMENT=Development
+    expose:
+      - "5000"
+    volumes:
+      - ./MonoClave:/app
+      - ./keys:/keys
+      - ./data:/app/data
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/ssl/certs:ro
+    restart: always

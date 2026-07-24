@@ -1,0 +1,8 @@
+# Ignore bin and obj inside MonoClave folder
+MonoClave/bin/
+MonoClave/obj/
+MonoClave/vault.db
+MonoClave/vault.db-shm
+MonoClave/vault.db-wal
+keys
+.env

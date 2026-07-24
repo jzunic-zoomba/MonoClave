@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonoClave | Secure Vault</title>
+    <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/argon2.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="vault.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <div class="container">
+        <div id="twofa-panel" class="hidden">
+            <p id="twofa-panel-msg">Scan this QR code with your authenticator app:</p>
+            <canvas id="twofa-panel-qr"></canvas>
+            <input type="text" id="twofa-panel-code" maxlength="6" placeholder="Enter 6-digit code">
+            <button id="twofa-confirm-btn">Verify &amp; Enable</button>
+            <p id="twofa-panel-status"></p>
+        </div>
+
+        <div id="confirm-pass-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <h3 id="modal-title">Confirm Password</h3>
+                <p id="modal-subtitle"></p>
+                <input type="password" id="modal-pass-input" placeholder="Current master password" />
+                <p id="modal-error" class="auth-error"></p>
+                <div class="modal-actions">
+                    <button id="modal-cancel-btn" class="secondary-btn">Cancel</button>
+                    <button id="modal-confirm-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="auth-section">
+            <h2 id="auth-title">MonoClave Login</h2>
+            <div id="login-fields">
+                <input type="text" id="vault-id" placeholder="Vault Name">
+                <input type="password" id="master-pass" placeholder="Master Password">
+                <button id="auth-btn">Unlock Vault</button>
+                <div id="twofa-setup-toggle" class="hidden">
+                    <div class="twofa-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="enable-2fa">
+                            <span class="slider"></span>
+                        </label>
+                        <span>Enable 2FA</span>
+                    </div>
+                </div>
+                <div id="auth-error" class="auth-error"></div>
+            </div>
+
+            <div id="twofa-login-container" class="hidden">
+                <input type="text" id="login-2fa-code" maxlength="6" placeholder="Enter 2FA code">
+                <button id="login-2fa-submit-btn">Submit</button>
+                <p id="login-2fa-msg"></p>
+            </div>
+
+            <div class="toggle-container">
+                <span id="toggle-text">First time?</span>
+                <span id="toggle-link" class="clickable">Create Vault</span>
+            </div>
+
+            <p id="auth-msg"></p>
+        </div>
+
+        <div id="vault-section" class="hidden">
+            <div class="vault-header">
+                <h2 id="active-vault-title" class="vault-title">Vault</h2>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+            <div class="session-timer">
+                Session expires in: <span id="time-left" class="time-left">05:00</span>
+            </div>
+
+            <div id="vault-tabs" class="vault-tabs">
+                <button id="tab-entries">Entries</button>
+                <button id="tab-settings">Account Settings</button>
+            </div>
+
+            <div id="vault-entries">
+                <input type="text" id="service-name" placeholder="Service (e.g. Gmail)">
+                <input type="text" id="service-username" placeholder="Username/Email">
+                <input type="url" id="service-url" placeholder="URL (https://...)">
+
+                <div class="gen-controls">
+                    <label class="gen-label">Len: <span id="length-val">16</span></label>
+                    <input type="range" id="pass-length" min="12" max="64" value="16">
+                    <button type="button" id="gen-pass-btn" class="gen-btn">Generate Secure</button>
+                </div>
+
+                <div class="password-wrapper">
+                    <input type="password" id="service-pass" placeholder="Password for Service">
+                    <button type="button" id="toggle-visibility">Show</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="add-entry-btn">Add New Entry</button>
+                    <button id="edit-entries-btn" class="secondary-btn">Edit Entries</button>
+                    <button id="delete-all-btn" class="danger-btn">Delete All Entries</button>
+                </div>
+
+                <input type="search" id="search-entries" placeholder="Search entries…" autocomplete="off">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Username</th>
+                            <th>URL</th>
+                            <th>Password</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="password-list"></tbody>
+                </table>
+            </div>
+
+            <div id="vault-settings" class="hidden">
+                <h3>Account Settings</h3>
+                <div class="twofa-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="settings-enable-2fa">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Enable 2&#8209;Factor Authentication (2FA)</span>
+                </div>
+                <button id="save-2fa-btn">Save 2FA Status</button>
+
+                <div id="change-password-section">
+                    <h3>Change Master Password</h3>
+                    <input type="password" id="new-master-pass" placeholder="New master password" />
+                    <input type="password" id="confirm-master-pass" placeholder="Confirm new password" />
+                    <button id="change-password-btn">Change Password</button>
+                    <p id="change-password-msg"></p>
+                </div>
+
+                <div class="danger-zone">
+                    <h3>Delete Account</h3>
+                    <button id="delete-vault-btn" class="danger-btn outline">Delete Account</button>
+                    <p class="warning-text">Warning: This action is permanent and cannot be undone.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

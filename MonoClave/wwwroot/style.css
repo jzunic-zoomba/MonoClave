@@ -1,0 +1,628 @@
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #121212; 
+    color: white; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    margin: 0; 
+}
+
+.container { 
+    background: #1e1e1e; 
+    padding: 40px; 
+    /* border-radius: 12px; */ /* Optional: remove if you want sharp edges */
+    box-shadow: none;        /* Optional: shadows look odd on full-screen */
+    width: 90%; 
+    max-width: 100%;         /* Changed from 450px to 100% */
+    min-height: 90vh;       /* Ensures the background covers the whole height */
+    box-sizing: border-box; 
+}
+
+h2 { 
+    margin-top: 0; 
+    text-align: center; 
+    color: #007bff; 
+}
+
+input { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    border-radius: 6px; 
+    border: 1px solid #333; 
+    background: #2b2b2b; 
+    color: white; 
+    box-sizing: border-box; 
+    outline: none; 
+}
+
+input:focus { 
+    border-color: #007bff; 
+}
+
+button { 
+    width: 100%; 
+    padding: 12px; 
+    background: #007bff; 
+    border: none; 
+    color: white; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    transition: 0.3s; 
+    margin-top: 10px; 
+}
+
+button:hover { 
+    background: #0056b3; 
+}
+
+.hidden { 
+    display: none; 
+}
+
+.toggle-container { 
+    margin-top: 20px; 
+    text-align: center; 
+    font-size: 14px; 
+    color: #aaa; 
+}
+
+#toggle-link { 
+    color: #007bff; 
+    text-decoration: none; 
+    cursor: pointer; 
+}
+
+#auth-msg { 
+    color: #ff4444; 
+    font-size: 13px; 
+    text-align: center; 
+    min-height: 20px; 
+    margin-top: 10px; 
+}
+
+.gen-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* This spreads the label, slider, and button evenly */
+    gap: 10px;
+    margin: 10px 0;
+    padding: 5px;
+    background: #222; 
+    border-radius: 4px;
+}
+
+.gen-btn { 
+    width: auto; 
+    padding: 5px 12px; 
+    font-size: 11px; 
+    margin: 0; 
+    background: #444; 
+    border: 1px solid #555; 
+}
+
+table { 
+    width: 100%; 
+    margin-top: 30px; 
+    border-collapse: collapse; 
+    table-layout: fixed; /* Forces columns to respect set widths */
+}
+
+th, td {
+    overflow: hidden; /* Ensures nothing spills out */
+}
+
+/* Optional: Give specific columns more or less space */
+th:nth-child(1), td:nth-child(1) { width: 25%; } /* Service */
+th:nth-child(2), td:nth-child(2) { width: 20%; } /* Username */
+th:nth-child(3), td:nth-child(3) { width: 15%; } /* URL */
+th:nth-child(4), td:nth-child(4) { width: 25%; } /* Password */
+th:nth-child(5), td:nth-child(5) { width: 15%; } /* Actions */
+
+
+th { 
+    text-align: left; 
+    color: #888; 
+    font-size: 12px; 
+    text-transform: uppercase; 
+    padding-bottom: 10px; 
+}
+
+td { 
+    padding: 15px 10px; /* Added horizontal padding */
+    border-top: 1px solid #333; 
+    font-size: 15px; 
+    
+    /* FIX FOR LONG PASSWORDS */
+    max-width: 150px;       /* Limits the width of the cell */
+    word-wrap: break-word;  /* Older browsers support */
+    overflow-wrap: break-word; /* Modern standard */
+    word-break: break-all;  /* Forces break even if no spaces exist */
+    white-space: normal;    /* Allows text to wrap to next line */
+}
+
+.btn-view { 
+    background: #28a745; 
+    padding: 6px 12px; 
+    width: auto; 
+    font-size: 12px; 
+    margin: 0; 
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #444;
+    border-radius: 34px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: 0.3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background-color: #007bff;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.twofa-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+#session-timer {
+    background: #4c4b4b;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ff0000;
+    margin-bottom: 20px;
+}
+
+/* kill me */
+/* Container for the two main action buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Specific style for the Edit Entries button */
+.secondary-btn {
+    background: #f39c12; /* Orange color to distinguish from Add button */
+}
+
+.secondary-btn:hover {
+    background: #e67e22;
+}
+
+/* Ensure buttons in the flex container take equal space */
+.action-buttons button {
+    flex: 1;
+    margin-top: 0; /* Override the default margin-top from the 'button' selector */
+}
+
+/* Danger button styling */
+.danger-btn {
+    background: #dc3545; /* Red for danger actions */
+}
+
+.danger-btn:hover {
+    background: #a71d2a;
+}
+
+/* Outlined version for the "Delete Vault" button to make it less prominent but still red */
+.danger-btn.outline {
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    margin-top: 20px;
+}
+
+.danger-btn.outline:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Danger Zone container at the bottom of the vault */
+.danger-zone {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.warning-text {
+    color: #888;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Styling for inputs inside table cells during edit mode */
+td input {
+    margin: 0;
+    padding: 4px 8px;
+    font-size: 13px;
+    background: #121212;
+    border: 1px solid #444;
+}
+
+.btn-edit {
+    background: #f39c12;
+    padding: 4px 8px;
+    width: auto;
+    font-size: 11px;
+    margin: 2px;
+}
+
+.btn-delete {
+    background: #dc3545; /* Red */
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+.btn-delete:hover {
+    background: #a71d2a;
+}
+.pass-cell {
+    font-family: monospace;
+    color: #888;
+}
+
+.edit-input {
+    width: 100%;
+    margin: 0;
+    padding: 4px;
+    background: #111;
+    border: 1px solid #444;
+    color: #fff;
+    font-size: 12px;
+}
+
+td .btn-view {
+    margin: 2px;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 60px; /* Make room for the button */
+}
+
+#toggle-visibility {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #007bff;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    width: auto;
+    margin: 0;
+    padding: 5px;
+}
+
+#toggle-visibility:hover {
+    color: #0056b3;
+    background: transparent;
+}
+
+/* Style inputs specifically when they appear inside the table */
+table input {
+    width: 100%;
+    padding: 4px;
+    margin: 0;
+    background: #333;
+    border: 1px solid #444;
+    color: white;
+    font-size: 13px;
+}
+
+.btn-save {
+    background: #28a745; /* Green */
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+#vault-tabs button.active {
+    background: #005cbf;
+    border-bottom: 2px solid #007bff;
+}
+
+.auth-error {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.vault-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.vault-title {
+    margin: 0;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 8px 15px;
+    background: #444;
+}
+
+.session-timer {
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: #aaa;
+    text-align: right;
+}
+
+.time-left {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+.vault-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.gen-label {
+    font-size: 11px;
+    color: #aaa;
+}
+
+#search-entries {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+.modal-box {
+    background: #121212;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 1.25rem;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-sizing: border-box;
+}
+
+.modal-box h3 {
+    margin: 0;
+    color: #007bff;
+    text-align: center;
+}
+
+.modal-box input {
+    width: 100%;
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 4px;
+}
+
+.modal-actions button {
+    flex: 1;
+    margin-top: 0;
+}
+
+#modal-cancel-btn  { background: #dc3545; }
+#modal-cancel-btn:hover  { background: #a71d2a; }
+
+#modal-confirm-btn { background: #007bff; }
+#modal-confirm-btn:hover { background: #0056b3; }
+
+#modal-confirm-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+ 
+    /* Tighten container padding on small screens */
+    .container {
+        padding: 20px 16px;
+    }
+ 
+    /* ── Entries table → stacked cards ── */
+ 
+    /* Hide the thead — labels are injected via ::before */
+    #vault-entries table thead {
+        display: none;
+    }
+ 
+    #vault-entries table {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    overflow: visible;
+    table-layout: auto; /* ← overrides the fixed layout from desktop styles */
+    
+}
+    #vault-entries tbody{
+        display: block;
+        width: 100%;
+    }
+ 
+    #vault-entries tr {
+    display: block;
+    width: 100%;
+    min-width: 0;        /* ← prevents table row from sizing to content */
+    box-sizing: border-box;
+    border: 1px solid #333;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #252525;
+    }
+    
+    /* Each row becomes a card */
+    #vault-entries tr {
+        border: 1px solid #333;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background: #252525;
+        /* Reset the fixed-layout widths that only apply to real tables */
+        table-layout: auto;
+    }
+ 
+    /* Each cell becomes a label-value row */
+    #vault-entries td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 0;
+        border: none;
+        font-size: 0.85rem;
+        max-width: 100%;
+        word-break: break-all;
+        /* Remove fixed widths set on th/td nth-child above */
+        width: 100% !important;
+    }
+ 
+    /* Inline labels replacing the hidden thead */
+    #vault-entries td:nth-child(1)::before { content: "Service"; }
+    #vault-entries td:nth-child(2)::before { content: "Username"; }
+    #vault-entries td:nth-child(3)::before { content: "URL"; }
+    #vault-entries td:nth-child(4)::before { content: "Password"; }
+    #vault-entries td:nth-child(5)::before { content: ""; }
+ 
+    #vault-entries td::before {
+        font-weight: 600;
+        color: #888;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        flex-shrink: 0;
+        margin-right: 10px;
+        min-width: 68px; /* keeps values left-aligned */
+    }
+ 
+    /* Action cell: push buttons to the right, add a subtle top divider */
+    #vault-entries td:last-child {
+        justify-content: flex-end;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        margin-top: 4px;
+        border-top: 1px solid #2a2a2a;
+    }
+ 
+    /* Remove ::before label on the action cell */
+    #vault-entries td:last-child::before {
+        display: none;
+    }
+ 
+    /* Edit-mode inputs inside cards should fill available width */
+    #vault-entries td input {
+        flex: 1;
+        min-width: 0;
+    }
+ 
+    /* ── Generator controls: wrap on small screens ── */
+    .gen-controls {
+        flex-wrap: wrap;
+    }
+ 
+    .gen-btn {
+        width: 100%;
+        margin-top: 4px;
+    }
+ 
+    /* ── Action buttons row: wrap instead of overflow ── */
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+ 
+    .action-buttons button {
+        flex: 1 1 120px; /* wrap to next line if too narrow */
+    }
+ 
+    /* ── Remove table margin on mobile (cards have their own spacing) ── */
+    #vault-entries table {
+        margin-top: 16px;
+    }
+}
